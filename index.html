@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Text Encryption & Decryption</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #ffffff;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Main Title Animation (Green Glow) */
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 34px;
+        animation: glowGreen 2s infinite alternate;
+    }
+
+    .wrapper {
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .panel {
+        width: 45%;
+        min-width: 320px;
+        padding: 20px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 0 18px rgba(0,0,0,0.1);
+        animation: panelIn 0.7s ease-out;
+    }
+
+    @keyframes panelIn {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Animated Titles */
+    .title-green { animation: glowGreen 2s infinite alternate; }
+    .title-blue { animation: glowBlue 2s infinite alternate; }
+    .title-yellow { animation: glowYellow 2s infinite alternate; }
+
+    @keyframes glowGreen {
+        from { color: #009900; text-shadow: 0 0 5px #66ff66; }
+        to { color: #00cc00; text-shadow: 0 0 20px #00ff00; }
+    }
+
+    @keyframes glowBlue {
+        from { color: #0044ff; text-shadow: 0 0 5px #66a3ff; }
+        to { color: #0066ff; text-shadow: 0 0 20px #3399ff; }
+    }
+
+    @keyframes glowYellow {
+        from { color: #cc9900; text-shadow: 0 0 5px #ffdd66; }
+        to { color: #ffcc00; text-shadow: 0 0 20px #ffeb99; }
+    }
+
+    @keyframes glowPink {
+        from { color: #ff3399; text-shadow: 0 0 5px #ff99cc; }
+        to { color: #ff66aa; text-shadow: 0 0 20px #ffb3d9; }
+    }
+
+    /* Labels */
+    label {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .label-pink { animation: glowPink 2s infinite alternate; }
+
+    /* Auto-grow textareas */
+    textarea {
+        width: 100%;
+        min-height: 150px;
+        border-radius: 10px;
+        border: 2px solid #ccc;
+        padding: 14px;
+        font-size: 17px;
+        resize: none;
+        overflow: hidden;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    textarea:focus {
+        border-color: #0080ff;
+        box-shadow: 0 0 12px rgba(0,128,255,0.5);
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #ccc;
+        font-size: 16px;
+        margin-bottom: 20px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+        border-color: #ff4dd2;
+        box-shadow: 0 0 12px rgba(255,77,210,0.5);
+    }
+
+    /* RED BUTTON ANIMATION */
+    button {
+        width: 180px;
+        padding: 14px;
+        background: #cc0000;
+        color: #fff;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        animation: glowRed 2s infinite alternate;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    @keyframes glowRed {
+        from { box-shadow: 0 0 8px #ff6666; background: #cc0000; }
+        to { box-shadow: 0 0 18px #ff3333; background: #ff0000; }
+    }
+
+    button:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 18px rgba(255,0,0,0.6);
+    }
+</style>
+</head>
+<body>
+
+<h1>Text Encryption & Decryption</h1>
+
+<div class="wrapper">
+
+    <!-- Encryption Panel -->
+    <div class="panel">
+        <h2 class="title-green">Text Encryption</h2>
+
+        <label>Enter Text to Encrypt</label>
+        <textarea id="plainText" oninput="autoGrow(this)" placeholder="Enter text here"></textarea>
+
+        <label class="label-pink">Secret Key</label>
+        <input type="text" id="encryptKey">
+
+        <button onclick="encryptText()">Encrypt</button>
+
+        <h3 class="title-yellow">Encrypted Output</h3>
+        <textarea id="encryptedOutput" oninput="autoGrow(this)" readonly></textarea>
+    </div>
+
+
+    <!-- Decryption Panel -->
+    <div class="panel">
+        <h2 class="title-blue">Text Decryption</h2>
+
+        <label>Enter Encrypted Text</label>
+        <textarea id="encryptedText" oninput="autoGrow(this)" placeholder="Enter encrypted text"></textarea>
+
+        <label class="label-pink">Secret Key</label>
+        <input type="text" id="decryptKey">
+
+        <button onclick="decryptText()">Decrypt</button>
+
+        <h3 class="title-blue">Decrypted Text</h3>
+        <textarea id="decryptedOutput" oninput="autoGrow(this)" readonly></textarea>
+    </div>
+
+</div>
+
+<!-- CryptoJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<script>
+/* Auto-grow function */
+function autoGrow(textarea) {
+    textarea.style.height = "auto";
+    textarea.style.height = textarea.scrollHeight + "px";
+}
+
+function encryptText() {
+    const msg = document.getElementById("plainText").value;
+    const key = document.getElementById("encryptKey").value;
+    const output = document.getElementById("encryptedOutput");
+
+    if (!msg || !key) { alert("Enter text & secret key."); return; }
+
+    const encrypted = CryptoJS.AES.encrypt(msg, key).toString();
+    output.value = encrypted;
+    autoGrow(output);
+}
+
+function decryptText() {
+    const msg = document.getElementById("encryptedText").value;
+    const key = document.getElementById("decryptKey").value;
+    const output = document.getElementById("decryptedOutput");
+
+    if (!msg || !key) { alert("Enter encrypted text & secret key."); return; }
+
+    try {
+        const bytes = CryptoJS.AES.decrypt(msg, key);
+        const original = bytes.toString(CryptoJS.enc.Utf8);
+
+        if (!original) throw new Error();
+
+        output.value = original;
+        autoGrow(output);
+    } catch {
+        output.value = "❌ Decryption Failed — Wrong Key or Data!";
+        autoGrow(output);
+    }
+}
+</script>
+
+</body>
+</html>
